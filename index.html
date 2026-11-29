@@ -4,16 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>RWG · Adventskalender</title>
-  <link rel="stylesheet" href="kalender.css?v=bilder-1">
-  <script src="inhalte.js" defer></script>
-  <script src="kalender.js?v=trainer-1" defer></script>
+  <link rel="stylesheet" href="kalender.css?v=startseite-20261129">
+  <script src="inhalte.js?v=tag1-20261129" defer></script>
+  <script src="kalender.js?v=startseite-20261129" defer></script>
 </head>
 <body>
   <main>
+    <div class="topbar">
+      <p class="brand">RWG Mömbris-Königshofen <span>and Friends</span></p>
+      <div class="language-control">
+        <label for="language" data-i18n="language">Sprache</label>
+        <select id="language">
+          <option value="de" lang="de">Deutsch</option>
+          <option value="en" lang="en">English</option>
+          <option value="sv" lang="sv">Svenska</option>
+        </select>
+      </div>
+    </div>
     <header class="heading">
-      <p class="eyebrow">RWG Mömbris-Königshofen · 01—24 Dezember</p>
-      <h1>Jeden Tag ein bisschen <em>stärker.</em></h1>
-      <p>Dein Trainings-Adventskalender. Such dir ein Türchen und entdecke, was heute auf dich wartet.</p>
+      <p class="eyebrow" data-i18n="dates">01—24 Dezember</p>
+      <h1><span data-i18n="headline">Jeden Tag ein bisschen</span> <em data-i18n="stronger">stärker.</em></h1>
+      <p data-i18n="intro">Dein Trainings-Adventskalender. Such dir ein Türchen und entdecke, was heute auf dich wartet.</p>
     </header>
     <section class="toolbar" aria-label="Kalendereinstellungen">
       <div><strong id="season">Adventskalender</strong><p id="status" role="status" aria-live="polite"></p></div>
@@ -23,30 +34,31 @@
       <img id="picture" src="kalenderbild.png" alt="Zwei RWG-Maskottchen mit Weihnachtsmützen im festlichen Kranz" width="1152" height="1368">
       <div id="doors" hidden></div>
       <div id="missing" class="missing" hidden>
-        <span class="eyebrow">Dein Kalenderbild</span>
-        <h2>Noch das Bild einsetzen.</h2>
-        <p>Wähle dein RWG-Weihnachtsbild aus. Danach liegen alle 24 Türchen direkt auf dem Bild.</p>
-        <label class="button">Bild auswählen<input id="image-input" type="file" accept="image/png,image/jpeg,image/webp"></label>
-        <p class="small">Oder speichere es als <strong>kalenderbild.png</strong> neben dieser HTML-Datei. So ist es auch beim Weitergeben dabei.</p>
+        <span class="eyebrow" data-i18n="yourImage">Dein Kalenderbild</span>
+        <h2 data-i18n="missingTitle">Noch das Bild einsetzen.</h2>
+        <p data-i18n="missingBody">Wähle dein RWG-Weihnachtsbild aus. Danach liegen alle 24 Türchen direkt auf dem Bild.</p>
+        <label class="button" for="image-input" data-i18n="chooseImage">Bild auswählen</label>
+        <input id="image-input" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp">
+        <p class="small" data-i18n="imageHelp">Oder speichere es als kalenderbild.png neben dieser HTML-Datei. So ist es auch beim Weitergeben dabei.</p>
       </div>
     </section>
-    <footer><span id="progress">0 von 24 Türchen entdeckt</span><span>24 Tage. Ein Team.</span></footer>
+    <footer><span data-i18n="footer">24 Tage. Ein Team.</span></footer>
     <p id="notice" class="notice" role="status" aria-live="polite"></p>
   </main>
   <dialog id="trainer-dialog" aria-labelledby="trainer-title">
-    <form id="trainer-form" class="trainer-form">
-      <h2 id="trainer-title">Alle Türchen freigeben</h2>
-      <p>Gib das Trainer-Passwort ein, um die Datumssperre auszuschalten.</p>
-      <label for="trainer-password">Passwort</label>
+    <form id="trainer-form" class="trainer-form" novalidate>
+      <h2 id="trainer-title" data-i18n="unlock">Alle Türchen freigeben</h2>
+      <p data-i18n="passwordHelp">Gib das Trainer-Passwort ein, um die Datumssperre auszuschalten.</p>
+      <label for="trainer-password" data-i18n="password">Passwort</label>
       <input id="trainer-password" type="password" autocomplete="off" required autofocus aria-describedby="trainer-error">
       <p id="trainer-error" class="trainer-error" role="alert"></p>
-      <div class="trainer-actions"><button id="trainer-cancel" type="button" class="button trainer-cancel">Abbrechen</button><button type="submit" class="button">Freigeben</button></div>
+      <div class="trainer-actions"><button id="trainer-cancel" type="button" class="button trainer-cancel" data-i18n="cancel">Abbrechen</button><button type="submit" class="button" data-i18n="confirm">Freigeben</button></div>
     </form>
   </dialog>
   <dialog id="day-dialog" aria-labelledby="day-title">
     <div class="dialog-bar"><span id="day-label" class="eyebrow"></span><button id="close" class="close" aria-label="Türchen schließen" autofocus>×</button></div>
     <article class="day-content"><p id="day-category" class="eyebrow"></p><h2 id="day-title"></h2><p id="day-meta" class="meta"></p><div id="day-body"></div></article>
-    <div class="dialog-footer"><span>RWG · Gemeinsam durch den Advent</span><button id="done" class="button">Zurück zum Kalender</button></div>
+    <div class="dialog-footer"><span data-i18n="dialogFooter">RWG · Gemeinsam durch den Advent</span><button id="done" class="button" data-i18n="back">Zurück zum Kalender</button></div>
   </dialog>
 </body>
 </html>
